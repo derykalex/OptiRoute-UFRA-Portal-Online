@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Especificação matemática e pseudocódigo</title><style>@page{size:A4;margin:25mm 20mm 20mm 30mm}body{max-width:160mm;margin:25px auto;font:12pt/1.5 Georgia;color:#172b36}h1,h2{color:#145e62}p{text-align:justify}table{border-collapse:collapse;width:100%;font:10pt Arial}td,th{border:1px solid #aab;padding:7px}th{background:#e4efef}pre{white-space:pre-wrap;background:#eef3f4;padding:12px}img,svg{max-width:100%}section{break-inside:avoid}a{color:#145e62}@media print{button,nav{display:none}body{margin:0;max-width:none}h2{break-after:avoid}}</style><nav><a href="central.html">Central de documentos</a> · <button onclick="print()">Imprimir / PDF</button></nav><header>UFRA • Sistemas de Informação • SIPGM129 • NAP 2<br>Equipe 1 — Alex Oliveira, Gustavo Coelho e Atyla Yuri<h1>Especificação matemática e pseudocódigo</h1>Gilberto Nerino de Souza Junior — Paragominas, 2026.2</header><h2>1. Problema</h2><p>Grafo completo não direcionado G=(V,E), com pesos euclidianos d(i,j). Minimizar a soma dos pesos do circuito hamiltoniano. Cada vértice possui uma entrada e uma saída; restrições de eliminação de subciclos são necessárias em uma formulação inteira. O algoritmo construtivo evita subciclos mantendo uma lista de não visitados.</p><h2>2. Transição e atualização</h2><p>η(i,j)=1/max(d(i,j),10⁻¹²). O peso de escolha é τ(i,j)^α × η(i,j)^β; a probabilidade é o peso dividido pela soma dos pesos dos candidatos. Após cada iteração, τ recebe max(10⁻¹²,(1−ρ)τ), seguido de Q/L para cada aresta de cada circuito de custo L, simetricamente.</p><h2>3. Pseudocódigo</h2><pre>ANT-SYSTEM(d,m,T,α,β,ρ,Q,seed)
+  τ ← matriz de uns; melhor ← infinito
+  para t = 1 até T:
+    circuitos ← vazio
+    para k = 1 até m:
+      rota ← [0]; U ← V − {0}
+      enquanto U não vazio:
+        calcular pesos de todos os j em U
+        sortear j proporcionalmente aos pesos
+        acrescentar j; remover j de U
+      acrescentar 0; calcular L
+      guardar rota e L; atualizar melhor se L menor
+    evaporar toda a matriz τ
+    para cada circuito: depositar Q/L em cada aresta
+    registrar melhor custo acumulado
+  retornar melhor circuito e histórico</pre><h2>4. Complexidade</h2><p>Construção de uma rota avalia n(n−1)/2 candidatos. Tempo O(T(mn²+n²+mn)), simplificado para O(Tmn²) para m≥1. Espaço O(n²+mn+T), incluindo matrizes, circuitos da iteração e histórico. ACO não garante ótimo. Held-Karp é referência exata O(n²2ⁿ); força bruta O(n!); vizinho mais próximo O(n²); AGM 2-aproximação para TSP métrico.</p><h2>5. Invariantes</h2><p>A lista de não visitados diminui a cada escolha; a rota termina após n−1 escolhas. O melhor custo acumulado nunca aumenta. Feromônios permanecem positivos. Essas propriedades não provam convergência ao ótimo.</p></html>

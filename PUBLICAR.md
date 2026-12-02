@@ -1,0 +1,2 @@
+# Publicar no GitHub Pages
+Envie todos os arquivos desta pasta para a raiz do repositório, substituindo os existentes. O index.html agora é o portal; simulador.html é o laboratório original. Em Settings > Pages > Build and deployment selecione Deploy from a branch, main e / (root), Save. Aguarde o deploy. URL prevista: https://derykalex.github.io/OptiRoute-/ . O site público não deve conter dados pessoais de pacientes. Python não executa no GitHub Pages; os resultados já calculados são exibidos. Vídeo ainda não publicado.

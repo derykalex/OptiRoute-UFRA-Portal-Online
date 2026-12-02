@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>@page{size:A4;margin:25mm 25mm 25mm 30mm}body{font:12pt "Times New Roman",serif;line-height:1.35;color:#17212a;max-width:170mm;margin:25px auto}h1{text-align:center;font-size:18pt}h2{font-size:14pt;margin-top:1.3em}p{text-align:justify}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{padding:5px;border-bottom:1px solid #aaa;text-align:left}th{background:#e4edf0}figure{margin:15px 0;break-inside:avoid}img{width:100%}figcaption{font-size:10pt;text-align:center}header{text-align:center}button{padding:10px}@media print{button{display:none}body{margin:0;max-width:none}h2{break-after:avoid}tr{break-inside:avoid}}</style><h1>Roteiro de defesa — OptiRoute 3.0</h1><p>Tempo sugerido: 15 minutos. Divisão negociável.</p><h2>1. OptiRoute 3.0</h2><p>Tema 9 • Colônia de Formigas
+Alex Oliveira · Gustavo Coelho · Atyla Yuri
+UFRA — NAP 2</p><h2>2. Problema</h2><p>Uma UBS, vários destinos, retorno à origem.
+Minimizar a distância total do circuito.</p><h2>3. Modelo</h2><p>Grafo completo simétrico; distâncias euclidianas.
+Cada destino visitado uma vez.
+PCV de otimização: NP-difícil.</p><h2>4. Inspiração</h2><p>Exploração coletiva, feromônio, evaporação.
+Ant System: todas as formigas depositam feromônio.</p><h2>5. Regra probabilística</h2><p>Peso = τ^α × (1/d)^β
+Normalizar sobre destinos não visitados.
+Selecionar por roleta.</p><h2>6. Atualização</h2><p>Evaporação: τ ← (1−ρ)τ
+Depósito: Q/L por aresta do circuito.
+Preservar melhor solução global.</p><h2>7. Complexidade</h2><p>Tempo O(Tmn²)
+Espaço O(n²+mn+T)
+Não garante solução ótima.</p><h2>8. Método experimental</h2><p>5 tamanhos × 3 instâncias; 3 repetições temporais.
+20 formigas, 60 iterações.
+171 medições + 21 testes de sensibilidade.</p><h2>9. Tempo de execução</h2><p>Mostre o gráfico, explique os eixos, destaque a tendência e ressalte as limitações da amostra.</p><h2>10. Qualidade das soluções</h2><p>Mostre o gráfico, explique os eixos, destaque a tendência e ressalte as limitações da amostra.</p><h2>11. Convergência</h2><p>Mostre o gráfico, explique os eixos, destaque a tendência e ressalte as limitações da amostra.</p><h2>12. Memória</h2><p>Mostre o gráfico, explique os eixos, destaque a tendência e ressalte as limitações da amostra.</p><h2>13. Sensibilidade</h2><p>Variar α, β e ρ individualmente.
+Uma geometria e três sementes independentes.
+Resultados exploratórios.</p><h2>14. Demonstração</h2><p>Abrir simulador.html → Gerar → Uma iteração → Executar.
+Observar feromônio, circuito e gráfico.
+Exportar CSV.</p><h2>15. Conclusões</h2><p>Comparar qualidade e custo, sem prometer ótimo.
+Dados sintéticos; sem informações de pacientes.
+Próximos passos: TSPLIB e busca local.</p><h2>Defesa oral</h2><p><b>Alex (5 min):</b> problema, modelo, inspiração. <b>Gustavo (5 min):</b> probabilidade, evaporação, demonstração. <b>Atyla (5 min):</b> metodologia, gráficos e conclusão.</p><p><b>Garante ótimo?</b> Não. <b>Por que Held-Karp?</b> Referência exata para entradas pequenas. <b>Por que evaporar?</b> Reduzir persistência de trilhas antigas. <b>O que é convergência?</b> Evolução do melhor custo acumulado, não prova de ótimo. <b>Dados reais?</b> Execuções reais sobre coordenadas sintéticas. <b>Por que gap ausente?</b> Ótimo desconhecido nas entradas maiores.</p>

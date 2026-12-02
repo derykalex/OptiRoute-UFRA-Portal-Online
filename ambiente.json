@@ -1,0 +1,8 @@
+{
+  "python": "3.13.5",
+  "plataforma": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "medicoes": 171,
+  "sensibilidade": 21,
+  "formigas": 20,
+  "iteracoes": 60
+}

@@ -1,0 +1,4 @@
+# Apenas para regenerar materiais com build.py; experimento.py usa biblioteca padrão.
+matplotlib
+python-pptx
+# artifact_tool: instalação depende de disponibilidade; não é exigido para executar o experimento.
